@@ -1,5 +1,12 @@
 /* ONLEAF — 흰 바탕, 굵은 고딕 제목, 사진 중심, 글 최소, 검정 버튼.
-   세로 리듬: 블록 사이 간격은 --space 하나로 통일. 블록 안 제목→본문은 --inner. */
+   세로 리듬: 블록 사이 간격은 --space 하나로 통일. 블록 안 제목→본문은 --inner.
+   반응형(07_반응형계획.md): 기본 규칙 = 휴대폰(320~599).
+     480~599  사진 비율만 1:1로 낮춤(1단이 길어지는 것 방지)
+     600~     태블릿: 2단 히어로·약속 3열·모자이크 4열·품목 3열·매장 2단, 간격 96
+     720~     섹션 메뉴 표시
+     768~     히어로 비율 1:1.15·푸터 3단 등 넓은 태블릿 보정
+     1024~    데스크톱: 간격 120
+     가로 모드(높이 520 이하): 헤더 고정 해제, 히어로 사진 4:3, 간격 64 */
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -40,7 +47,7 @@ p + p { margin-top: .5em; }
 
 h1, h2, h3 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }  /* 제목 자간 -10 */
 h1 { font-size: clamp(1.9rem, 4.8vw, 3rem); }
-h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-bottom: var(--inner); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: var(--inner); }  /* 휴대폰 25.6px(h1 30px과 위계 확보), 753px부터 비례 확대, 상한 38.4px */
 h3 { font-size: 1.05rem; }
 .small { font-size: 0.88rem; color: var(--muted); }
 
@@ -66,35 +73,38 @@ h3 { font-size: 1.05rem; }
 .header-row { display: flex; align-items: center; gap: 20px; min-height: 60px; }
 .brand img { height: 18px; width: auto; }
 .nav { display: none; gap: 22px; font-size: 0.92rem; color: var(--muted); }
-.nav a:hover { color: var(--ink); }
 .header-cta { margin-left: auto; display: flex; gap: 8px; }
 
-/* 버튼 */
+/* 버튼 (터치 최소 높이 44px) */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 42px; padding: 0 18px; border-radius: 2px;
+  min-height: 44px; padding: 0 18px; border-radius: 2px;
   font-weight: 600; font-size: 0.92rem; letter-spacing: 0; border: 1px solid var(--btn); white-space: nowrap;
   transition: background-color .18s ease, color .18s ease;
 }
 .btn-lg { min-height: 52px; padding: 0 26px; font-size: 1rem; }
 .btn-primary { background: var(--btn); color: #fff; }
-.btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
 .btn-ghost { background: transparent; color: var(--ink); }
-.btn-ghost:hover { background: var(--bg-soft); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--inner); }
+/* hover 색은 마우스가 있는 기기에서만 (터치 뒤 색이 남는 것 방지) */
+@media (hover: hover) {
+  .nav a:hover { color: var(--ink); }
+  .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
+  .btn-ghost:hover { background: var(--bg-soft); }
+}
 
 /* 첫 화면 */
 .hero-grid { display: grid; row-gap: var(--space); }
 .hero-media { margin: 0; order: -1; }
 .hero-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--bg-soft); }
 .hero h1 { margin-bottom: var(--inner); }
-.lead { font-size: 1.05rem; color: var(--muted); max-width: 26em; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 26em; text-align: left; }  /* 한 문장이라 두 줄로 꺾일 때 양끝 맞춤 벌어짐 방지 */
 
-/* 약속 줄: 제목만 */
+/* 약속 줄: 제목만. 휴대폰은 세로 3줄(간격 24), 태블릿부터 가로 3열 */
 .promises {
   list-style: none; margin: 0; padding: 22px 0;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  display: grid; gap: 42px; justify-items: center;
+  display: grid; gap: 24px; justify-items: center;
 }
 .promises li { display: flex; gap: 10px; align-items: center; justify-content: center; font-size: .95rem; font-weight: 600; }
 .promises svg { flex: 0 0 22px; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -144,21 +154,48 @@ h3 { font-size: 1.05rem; }
 .links a { text-decoration: underline; text-underline-offset: 3px; }
 .copyright { margin-top: 22px; }
 
-/* 태블릿 이상 */
-@media (min-width: 720px) {
+/* 큰 휴대폰·작은 폰 가로(480~599): 1단은 유지하되 세로로 긴 사진만 1:1로 낮춤 */
+@media (min-width: 480px) and (max-width: 599px) {
+  .hero-media img, .product img { aspect-ratio: 1 / 1; }
+}
+
+/* 태블릿(600~): 2단 히어로(1:1), 약속 3열, 모자이크 4열, 품목 3열, 매장 2단 */
+@media (min-width: 600px) {
   :root { --space: 96px; --inner: 24px; }
-  .nav { display: flex; }
-  .brand img { height: 20px; }
   .hero { padding-top: var(--space); }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; column-gap: 56px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 32px; }
   .hero-media { order: 0; }
-  .promises { grid-template-columns: repeat(3, auto); justify-content: center; gap: clamp(60px, 17vw, 216px); padding: 26px 0; }  /* 1280px 화면에서 216px, 좁은 화면에서는 비례 축소 */
+  .promises { grid-template-columns: repeat(3, auto); justify-content: center; gap: clamp(40px, 12vw, 216px); padding: 26px 0; }
   .mosaic { grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .visit-grid { grid-template-columns: 1.1fr 1fr; column-gap: 56px; }
+  .product figcaption { font-size: .9rem; }
+  .visit-grid { grid-template-columns: 1.1fr 1fr; column-gap: 40px; }
+}
+
+/* 720~: 섹션 메뉴가 들어갈 폭(로고+메뉴+버튼 약 600px) */
+@media (min-width: 720px) {
+  .nav { display: flex; }
+  .brand img { height: 20px; }
+}
+
+/* 넓은 태블릿(768~): 히어로 사진 쪽을 조금 더 넓게, 약속 간격 원래대로, 푸터 3단 */
+@media (min-width: 768px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 56px; }
+  .promises { gap: clamp(60px, 17vw, 216px); }  /* 1280px 화면에서 216px, 좁은 화면에서는 비례 축소 */
+  .product figcaption { font-size: 1rem; }
+  .visit-grid { column-gap: 56px; }
   .footer-grid { grid-template-columns: auto 1fr auto; align-items: start; gap: 40px; }
 }
+
+/* 데스크톱(1024~) */
 @media (min-width: 1024px) {
   :root { --space: 120px; }
   .hero-grid { column-gap: 72px; }
+}
+
+/* 휴대폰 가로 모드(높이 520px 이하): 고정 헤더가 화면을 가리지 않게, 히어로 사진은 낮게, 간격은 한 단계 아래로 */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --space: 64px; }
+  .site-header { position: static; }
+  .hero-media img { aspect-ratio: 4 / 3; }
 }
