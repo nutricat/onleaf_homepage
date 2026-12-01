@@ -29,74 +29,80 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css">
 
-  <!-- 기계 전용 사실 표기 1: 가게(꽃집) -->
+  <!-- 기계 전용 사실 표기 1: 가게(꽃집) + 자주 묻는 질문 (인기 검색어 반영, FAQ는 아래 FAQ 섹션과 글자 일치) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Florist",
-    "@id": "https://ONLEAF-DOMAIN.com/#store",
-    "name": "온리프",
-    "alternateName": "ONLEAF",
-    "description": "경기 남양주 다산동의 프리저브드 플라워 선물 전문점. 꽃다발, 유리돔, 화병 소품을 매장에서 판매하며 전화 선주문 후 픽업할 수 있습니다. 택배 배송은 하지 않습니다.",
-    "url": "https://ONLEAF-DOMAIN.com/",
-    "image": "https://ONLEAF-DOMAIN.com/images/og.jpg",
-    "logo": "https://ONLEAF-DOMAIN.com/images/logo-mark.png",
-    "telephone": "+82-507-1367-9043",
-    "email": "onleaf.studio@gmail.com",
-    "priceRange": "TODO",
-    "currenciesAccepted": "KRW",
-    "paymentAccepted": "현금, 카드",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "다산순환로 350 KB골든타워 123호",
-      "addressLocality": "남양주시",
-      "addressRegion": "경기도",
-      "postalCode": "TODO",
-      "addressCountry": "KR"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": "TODO", "longitude": "TODO" },
-    "hasMap": "https://map.naver.com/p/entry/place/2041929333",
-    "areaServed": [
-      { "@type": "Place", "name": "남양주시 다산동" },
-      { "@type": "Place", "name": "다산신도시" }
-    ],
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "TODO", "closes": "TODO" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "TODO", "closes": "TODO" }
-    ],
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "건물 지하 주차 1시간 무료", "value": true }
-    ],
-    "sameAs": [ "https://map.naver.com/p/entry/place/2041929333" ],
-    "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 꽃다발" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 유리돔" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 화병 소품" } }
+    "@graph": [
+      {
+        "@type": ["Florist", "Store", "LocalBusiness"],
+        "@id": "https://ONLEAF-DOMAIN.com/#florist",
+        "name": "온리프",
+        "alternateName": ["ONLEAF", "ONLÉAF", "다산동 온리프", "남양주 온리프"],
+        "description": "경기도 남양주시 다산동에 위치한 감성 꽃집이자 프리저브드 플라워 선물 전문점입니다. 생화를 특수 보존 처리한 생일·결혼기념일·프로포즈 꽃다발, 집들이·승진·개업 축하 유리돔, 화병 인테리어 소품을 제작·판매합니다.",
+        "keywords": "남양주 꽃집, 다산동 꽃집, 다산신도시 꽃집, 프리저브드 플라워, 기념일 꽃다발, 생일 꽃다발, 결혼기념일 선물, 프로포즈 꽃다발, 집들이 선물, 승진 축하 선물, 프리저브드 유리돔, 화병 소품, 오래 보는 꽃",
+        "url": "https://ONLEAF-DOMAIN.com/",
+        "image": "https://ONLEAF-DOMAIN.com/images/og.jpg",
+        "logo": "https://ONLEAF-DOMAIN.com/images/logo-mark.png",
+        "telephone": "+82-507-1367-9043",
+        "email": "onleaf.studio@gmail.com",
+        "priceRange": "TODO",
+        "currenciesAccepted": "KRW",
+        "paymentAccepted": "현금, 카드",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "다산순환로 350 KB골든타워 123호",
+          "addressLocality": "남양주시",
+          "addressRegion": "경기도",
+          "postalCode": "TODO",
+          "addressCountry": "KR"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": "TODO", "longitude": "TODO" },
+        "hasMap": "https://map.naver.com/p/entry/place/2041929333",
+        "areaServed": [
+          { "@type": "City", "name": "남양주시" },
+          { "@type": "AdministrativeArea", "name": "다산동" },
+          { "@type": "AdministrativeArea", "name": "다산신도시" }
+        ],
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "20:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "18:00" }
+        ],
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "건물 지하 주차 1시간 무료", "value": true }
+        ],
+        "sameAs": [ "https://map.naver.com/p/entry/place/2041929333" ],
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 꽃다발" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 유리돔" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "프리저브드 플라워 화병 소품" } }
+        ],
+        "knowsAbout": [
+          "프리저브드 플라워", "기념일 꽃다발", "생일 꽃다발", "결혼기념일 꽃 선물", "프로포즈 꽃다발", "집들이 선물",
+          "승진·개업 축하 선물", "부모님 감사 선물", "프리저브드 유리돔", "화병 인테리어 소품", "미니 꽃다발", "보존화"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ONLEAF-DOMAIN.com/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "프리저브드 플라워가 무엇인가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "생화가 가장 아름답게 피어난 순간에 특수 보존 처리를 거쳐, 생화 본연의 부드러운 질감과 색감을 오래도록 유지하게 만든 보존화입니다. 별도로 물을 주지 않아도 되며, 관리 환경에 따라 2~3년 이상 아름다운 모습을 간직할 수 있어 기념일 선물이나 홈 인테리어 소품으로 인기가 높습니다." } },
+          { "@type": "Question", "name": "생일이나 기념일 꽃다발을 예약 없이 당일 구매할 수도 있나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "네, 가능합니다. 평일(12:00~20:00) 및 토요일(11:00~18:00) 영업시간 내 남양주 다산동 매장에 방문하시면 진열된 프리저브드 꽃다발, 미니 꽃다발, 유리돔, 화병 오브제 등을 바로 구매하실 수 있습니다. 원하시는 색감이나 특정 구성이 있으시다면 방문 전 전화(0507-1367-9043)로 문의해 주시면 더욱 정성껏 준비해 드립니다." } },
+          { "@type": "Question", "name": "맞춤 제작 및 사전 예약은 어떻게 진행하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "매장 전화(0507-1367-9043)를 통해 희망하시는 픽업 날짜와 시간, 예산, 선물 용도(생일, 결혼기념일, 프로포즈, 집들이, 승진·개업 축하, 부모님 감사 선물 등)를 말씀해 주세요. 상담 후 원하시는 분위기에 맞춰 미리 제작해 두며, 약속된 시간에 매장으로 방문해 픽업하시면 됩니다." } },
+          { "@type": "Question", "name": "택배나 퀵 배송도 가능한가요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "섬세한 꽃잎의 형태와 작품의 완성도를 온전히 보호하기 위해, 현재는 다산동 매장 직접 구매 및 방문 픽업만 운영하고 있습니다. 택배 배송은 지원하지 않는 점 양해 부탁드립니다." } },
+          { "@type": "Question", "name": "프리저브드 플라워는 어떻게 관리하나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "물을 주시면 꽃이 상할 수 있으므로 절대 물을 주지 마세요. 직사광선과 습기만 피해 통풍이 잘되는 서늘한 실내에 두시면, 별도의 손길 없이도 2~3년 이상 변함없이 감상하실 수 있습니다. (먼지가 쌓였을 때는 드라이기의 약한 찬바람으로 가볍게 불어내 주시면 좋습니다.)" } }
+        ]
+      }
     ]
   }
   </script>
 
-  <!-- 기계 전용 사실 표기 2: 자주 묻는 질문 (아래 FAQ 섹션과 글자 일치) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "프리저브드 플라워가 무엇인가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "생화를 특수 보존 처리해 생화의 질감과 색을 오래 유지하는 꽃입니다. 물을 주지 않아도 되고, 관리만 잘 하면 2년 넘게도 유지됩니다." } },
-      { "@type": "Question", "name": "당일에 바로 살 수 있나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "네. 매장에 있는 상품은 영업시간 내 바로 구매할 수 있습니다. 원하는 구성이 있으면 전화로 미리 알려 주시면 준비해 두고 픽업하실 수 있습니다." } },
-      { "@type": "Question", "name": "선주문은 어떻게 하나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "전화(0507-1367-9043)로 원하는 날짜, 예산, 용도를 알려 주시면 준비해 두고, 매장에서 픽업하시면 됩니다." } },
-      { "@type": "Question", "name": "택배 배송도 하나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "현재는 매장 구매와 픽업만 가능하며 택배 배송은 하지 않습니다." } },
-      { "@type": "Question", "name": "프리저브드 플라워는 어떻게 관리하나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "물은 주지 않으셔도 됩니다. 햇빛이 직접 닿지 않는 서늘한 곳에 두시고, 습기가 많은 곳만 피하시면 2년 넘게도 유지됩니다." } }
-    ]
-  }
-  </script>
-
-  <!-- 기계 전용 사실 표기 3: 사이트 -->
+  <!-- 기계 전용 사실 표기 2: 사이트 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,7 +111,7 @@
     "url": "https://ONLEAF-DOMAIN.com/",
     "name": "온리프 ONLEAF",
     "inLanguage": "ko-KR",
-    "publisher": { "@id": "https://ONLEAF-DOMAIN.com/#store" }
+    "publisher": { "@id": "https://ONLEAF-DOMAIN.com/#florist" }
   }
   </script>
 </head>
@@ -138,8 +144,8 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <h1>다산동 프리저브드 플라워 선물 전문점, 온리프</h1>
-          <p class="lead">시들지 않는 꽃으로 기념일을 오래 남깁니다.</p>
+          <h1>가장 아름다운 순간을 오래 간직하는 곳, 온리프</h1>
+          <p class="lead">생화의 결을 살린 프리저브드 플라워로 생일과 결혼기념일 꽃다발부터 집들이·승진 축하를 위한 유리돔, 화병 인테리어 소품까지 정성껏 제작합니다.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-lg" href="tel:0507-1367-9043">전화로 문의</a>
             <a class="btn btn-ghost btn-lg" href="https://map.naver.com/p/entry/place/2041929333" rel="noopener">네이버 지도</a>
@@ -183,8 +189,8 @@
     <section class="block about" id="about">
       <div class="wrap narrow">
         <h2>온리프는</h2>
-        <p>프리저브드 플라워 선물 전문점입니다.<br>생화를 특수 보존 처리한 꽃으로 꽃다발, 유리돔, 화병 소품을 만듭니다.</p>
-        <p>생화의 즐거움은 일주일이지만, 프리저브드 플라워는 받는 사람이 오래 곁에 둘 수 있습니다.<br>선물한 사람의 마음도 그만큼 이어집니다.</p>
+        <p>생화의 가장 빛나는 찰나를 특수 보존 처리해 오래도록 머물게 하는 남양주 다산동 프리저브드 플라워 선물 전문점입니다.<br>한 송이씩 정성을 다듬어 기념일 꽃다발과 프로포즈 부케, 우아한 유리돔, 공간을 채우는 화병 인테리어 소품을 만듭니다.</p>
+        <p>생화가 주는 설렘이 일주일 남짓한 짧은 계절이라면, 물 없이도 2~3년 이상 형태를 유지하는 보존화는 받는 이의 일상 곁에 훨씬 더 오래 머뭅니다.<br>꽃을 바라보는 그 긴 시간만큼, 생일과 결혼기념일, 집들이와 감사의 자리에 건네는 당신의 진심 또한 깊고 잔잔하게 이어집니다.</p>
       </div>
     </section>
 
@@ -237,19 +243,19 @@
         <h2>자주 묻는 질문</h2>
         <dl class="faq">
           <dt>프리저브드 플라워가 무엇인가요?</dt>
-          <dd>생화를 특수 보존 처리해 생화의 질감과 색을 오래 유지하는 꽃입니다.<br>물을 주지 않아도 되고, 관리만 잘 하면 2년 넘게도 유지됩니다.</dd>
+          <dd>생화가 가장 아름답게 피어난 순간에 특수 보존 처리를 거쳐, 생화 본연의 부드러운 질감과 색감을 오래도록 유지하게 만든 보존화입니다.<br>별도로 물을 주지 않아도 되며, 관리 환경에 따라 2~3년 이상 아름다운 모습을 간직할 수 있어 기념일 선물이나 홈 인테리어 소품으로 인기가 높습니다.</dd>
 
-          <dt>당일에 바로 살 수 있나요?</dt>
-          <dd>네. 매장에 있는 상품은 영업시간 내 바로 구매할 수 있습니다.<br>원하는 구성이 있으면 전화로 미리 알려 주시면 준비해 두고 픽업하실 수 있습니다.</dd>
+          <dt>생일이나 기념일 꽃다발을 예약 없이 당일 구매할 수도 있나요?</dt>
+          <dd>네, 가능합니다. 평일(12:00~20:00) 및 토요일(11:00~18:00) 영업시간 내 남양주 다산동 매장에 방문하시면 진열된 프리저브드 꽃다발, 미니 꽃다발, 유리돔, 화병 오브제 등을 바로 구매하실 수 있습니다.<br>원하시는 색감이나 특정 구성이 있으시다면 방문 전 전화(<a href="tel:0507-1367-9043">0507-1367-9043</a>)로 문의해 주시면 더욱 정성껏 준비해 드립니다.</dd>
 
-          <dt>선주문은 어떻게 하나요?</dt>
-          <dd>전화(<a href="tel:0507-1367-9043">0507-1367-9043</a>)로 원하는 날짜, 예산, 용도를 알려 주시면 준비해 두고, 매장에서 픽업하시면 됩니다.</dd>
+          <dt>맞춤 제작 및 사전 예약은 어떻게 진행하나요?</dt>
+          <dd>매장 전화(<a href="tel:0507-1367-9043">0507-1367-9043</a>)를 통해 희망하시는 픽업 날짜와 시간, 예산, 선물 용도(생일, 결혼기념일, 프로포즈, 집들이, 승진·개업 축하, 부모님 감사 선물 등)를 말씀해 주세요.<br>상담 후 원하시는 분위기에 맞춰 미리 제작해 두며, 약속된 시간에 매장으로 방문해 픽업하시면 됩니다.</dd>
 
-          <dt>택배 배송도 하나요?</dt>
-          <dd>현재는 매장 구매와 픽업만 가능하며 택배 배송은 하지 않습니다.</dd>
+          <dt>택배나 퀵 배송도 가능한가요?</dt>
+          <dd>섬세한 꽃잎의 형태와 작품의 완성도를 온전히 보호하기 위해, 현재는 다산동 매장 직접 구매 및 방문 픽업만 운영하고 있습니다.<br>택배 배송은 지원하지 않는 점 양해 부탁드립니다.</dd>
 
           <dt>프리저브드 플라워는 어떻게 관리하나요?</dt>
-          <dd>물은 주지 않으셔도 됩니다.<br>햇빛이 직접 닿지 않는 서늘한 곳에 두시고, 습기가 많은 곳만 피하시면 2년 넘게도 유지됩니다.</dd>
+          <dd>물을 주시면 꽃이 상할 수 있으므로 절대 물을 주지 마세요.<br>직사광선과 습기만 피해 통풍이 잘되는 서늘한 실내에 두시면, 별도의 손길 없이도 2~3년 이상 변함없이 감상하실 수 있습니다.<br>(먼지가 쌓였을 때는 드라이기의 약한 찬바람으로 가볍게 불어내 주시면 좋습니다.)</dd>
         </dl>
       </div>
     </section>
