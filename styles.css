@@ -196,3 +196,12 @@ h3 { font-size: 1.05rem; }
   .site-header { position: static; }
   .hero-media img { aspect-ratio: 4 / 3; }
 }
+
+/* 가격표 */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.price { width: 100%; border-collapse: collapse; margin: var(--inner) 0 var(--space); font-size: .98rem; }
+.price th, .price td { text-align: left; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 400; }
+.price thead th { font-weight: 600; border-top: 0; color: var(--muted); font-size: .88rem; }
+.price tbody th { font-weight: 600; }
+.price td { text-align: right; color: var(--muted); }
+.note { color: var(--muted); margin-bottom: var(--inner); }
