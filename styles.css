@@ -213,3 +213,8 @@ h3 { font-size: 1.05rem; }
 .details .price { font-size: .9rem; margin-bottom: 0; }
 .details .faq dt { font-size: .95rem; }
 .details .note { margin-bottom: 8px; }
+
+/* 간격·문단 조정 */
+.about p { text-align: left; }                 /* 양끝 맞춤을 풀어 글자 사이가 벌어지지 않게 */
+.about p + p { margin-top: 1.3em; }            /* 문단 사이 간격 */
+.details { margin-top: var(--space); padding-top: 32px; }   /* 매장 안내와 예약 사이 간격 줄임 */
