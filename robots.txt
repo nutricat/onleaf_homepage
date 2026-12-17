@@ -20,4 +20,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://ONLEAF-DOMAIN.com/sitemap.xml
+Sitemap: https://onleaf.co.kr/sitemap.xml
