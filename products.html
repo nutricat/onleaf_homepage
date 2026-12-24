@@ -1,4 +1,23 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상품 | 프리저브드 꽃다발·유리돔·꽃바구니 | 온리프</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LZJR7CYDJS"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-LZJR7CYDJS');
+/* 링크 클릭 이벤트: 링크 종류와 위치(헤더/본문/푸터)만 보냄. 이름·전화번호 같은 개인정보는 보내지 않음 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',ev=null;
+  if(/^tel:/i.test(h))ev='click_phone';
+  else if(/^https?:\/\/([a-z0-9-]+\.)*(map\.naver\.com|naver\.me)(\/|$)/i.test(h))ev='click_naver_map';
+  else if(/^https?:\/\/([a-z0-9-]+\.)*(map\.kakao\.com|kko\.to)(\/|$)/i.test(h))ev='click_kakao_map';
+  else if(/^https?:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/i.test(h))ev='click_instagram';
+  if(!ev)return;
+  var area=a.closest('header')?'header':a.closest('footer')?'footer':'body';
+  gtag('event',ev,{link_area:area,link_type:a.classList.contains('rsv')?'reservation_button':'link'});
+},true);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>상품 | 프리저브드 꽃다발·유리돔·꽃바구니 | 온리프</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="canonical" href="https://onleaf.co.kr/products">
 <link rel="icon" href="images/favicon.png" type="image/png">
